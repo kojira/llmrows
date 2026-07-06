@@ -1,0 +1,8 @@
+# People and companies, linked by IDs instead of nesting.
+person id=p1 name="Taro Yamada" role=engineer
+person id=p2 name="Hanako Suzuki" role=designer
+company id=c1 name="Example Inc." country=JP
+company id=c2 name="Sample LLC" country=US
+rel from=p1 type=works_at to=c1 confidence=0.98
+rel from=p2 type=works_at to=c1 confidence=0.95
+rel from=c1 type=partner_of to=c2

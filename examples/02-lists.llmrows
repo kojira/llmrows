@@ -1,0 +1,11 @@
+# A recipe with an ingredient list and steps.
+# Lists are expressed as repeated rows, never as arrays.
+recipe id=r1 name="Miso soup" servings=2
+ingredient recipe=r1 name="dashi stock" amount="400 ml"
+ingredient recipe=r1 name="miso paste" amount="2 tbsp"
+ingredient recipe=r1 name="tofu" amount="150 g"
+ingredient recipe=r1 name="wakame" amount="1 tbsp"
+step recipe=r1 order=1 text="Heat the dashi stock until it is about to boil."
+step recipe=r1 order=2 text="Add the cubed tofu and simmer briefly."
+step recipe=r1 order=3 text="Dissolve the miso paste off the heat."
+step recipe=r1 order=4 text="Add wakame and serve."

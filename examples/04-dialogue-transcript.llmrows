@@ -1,0 +1,35 @@
+# A two-host show transcript with per-turn attachments (generic, fictional).
+#
+# In JSON this is deeply nested: show -> segments[] -> turns[] -> attachment{}.
+# In LLMRows it is flat: segments, turns, and attachments are separate rows
+# linked by IDs. Rebuild the nested object after parsing (see parsers/).
+#
+# Tip: if turn text can contain quotes, pick a quoting convention that avoids a
+# literal " inside a "..."-quoted value (see PROMPTING.md rule 4).
+
+show title="Two-Minute Tech Roundup, Episode 12"
+segment id=s1 type=intro headline="Today's three stories"
+turn id=t1 segment=s1 speaker=host emotion=upbeat text="Welcome back to the roundup!"
+turn id=t2 segment=s1 speaker=cohost emotion=neutral text="We have three quick ones today."
+
+segment id=s2 type=story headline="A note on data sharing" topic=ai
+source segment=s2 url="https://example.com/story-a" outlet="example.com"
+turn id=t3 segment=s2 speaker=host emotion=curious text="First up, a debate about who owns training data."
+attachment turn=t3 kind=slide asset=slide_chip
+turn id=t4 segment=s2 speaker=cohost emotion=neutral text="The claim is that sharing it erodes your edge."
+attachment turn=t4 kind=slide asset=slide_warning
+turn id=t5 segment=s2 speaker=host emotion=neutral text="So the advice is: share less, keep more."
+
+segment id=s3 type=bridge headline="Next story"
+turn id=t6 segment=s3 speaker=cohost emotion=neutral text="On to a big funding round."
+
+segment id=s4 type=story headline="A startup raises a large round" topic=funding
+source segment=s4 url="https://example.com/story-b" outlet="example.com"
+turn id=t7 segment=s4 speaker=host emotion=excited text="They closed a very large Series A."
+attachment turn=t7 kind=slide asset=slide_money
+turn id=t8 segment=s4 speaker=cohost emotion=neutral text="Proceeds go to compute and hiring."
+attachment turn=t8 kind=slide asset=slide_team
+
+segment id=s5 type=outro headline="See you next time"
+turn id=t9 segment=s5 speaker=host emotion=upbeat text="That is all for today, thanks for watching!"
+turn id=t10 segment=s5 speaker=cohost emotion=neutral text="See you in the next one."

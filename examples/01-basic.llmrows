@@ -1,0 +1,5 @@
+item id=i1 name="Laptop cooling sheet"
+tag item=i1 value=reusable
+tag item=i1 value=thin
+tag item=i1 value=portable
+rel from=i1 type=compatible_with to=laptop
